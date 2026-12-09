@@ -2,12 +2,6 @@ pipeline {
     agent any
 
     stages {
-        stage('Git Checkout') {
-            steps {
-                echo 'Cloning the code'
-		git branch: 'main', url: 'https://github.com/softwarekalyan66/JenkinsTomcatMiniProject.git'
-            }
-        }
 	stage('Build Artifact') {
             steps {
                 echo 'Building the Code'
