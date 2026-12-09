@@ -2,28 +2,24 @@ pipeline {
     agent any
 
     stages {
-	
-        stage('checkout') {
+        stage('Git Checkout') {
             steps {
-                echo 'git checkout stage'
-				git branch: 'main', url: 'https://github.com/devopstraininghub/mindcircuit17d.git'
+                echo 'Cloning the code'
+		git branch: 'main', url: 'https://github.com/softwarekalyan66/JenkinsTomcatMiniProject.git'
             }
         }
-
-        stage('build') {
+	stage('Build Artifact') {
             steps {
-                echo 'Building with maven '
-				sh 'mvn clean install '
+                echo 'Building the Code'
+		sh 'mvn clean install'
             }
         }
-
-        stage('Deploy') {
+	stage('Deploy') {
             steps {
-                echo 'Deploying to tomcat'
-				deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: 'tomcat', path: '', url: 'http://54.160.144.88:8081/')], contextPath: 'insta', war: '**/*.war'
-				
-            }
-        }		
-		
+                echo 'Deploying to tomcat container'
+		deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: 'tomcat', path: '', url: 'http://54.221.65.162:8080/')], contextPath: 'app', onFailure: false, war: '**/*.war'
+		}
+        }
+
     }
 }
