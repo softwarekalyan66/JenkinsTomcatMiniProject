@@ -1,5 +1,8 @@
 pipeline {
     agent any
+	tools {
+		maven 'maven_3.10.3'
+	}
 
     stages {
 	stage('Build Artifact') {
