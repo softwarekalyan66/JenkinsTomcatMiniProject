@@ -24,6 +24,6 @@ spec:
     spec:
       containers: 
       - name: facebook-container
-        image: kalyandocker143/kalyan:15
+        image: kalyandocker143/kalyan:16
         ports:
         - containerPort: 8080
